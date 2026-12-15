@@ -1,0 +1,26 @@
+FLYRANK WEEK 08 — CLEAN PROJECT
+================================
+
+1. Extract this ZIP into:
+   M:\FlyRank Internship Data\flyrank-backend-ai-internship
+
+2. After extraction, the project should be:
+   flyrank-backend-ai-internship\week-08\
+     backend\
+     customer-site\
+     docs\
+     frontend\
+     .env.example
+     README.md
+     BUILDLOG.md
+     EVIDENCE.md
+     capstone.yaml
+
+3. Create the backend environment file:
+   Copy backend\.env.example to backend\.env
+
+4. Do not upload backend\.env to GitHub. It contains your local secret.
+   Do not delete your existing PostgreSQL Docker volume/database.
+
+5. This package intentionally excludes node_modules and all .env files.
+   Install dependencies from backend\package.json when ready.

@@ -1,0 +1,1 @@
+ALTER TABLE "Widget" ADD COLUMN "type" TEXT NOT NULL DEFAULT 'contact';

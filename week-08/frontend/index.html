@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101828">
+  <title>LeadFlow  Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">L</span><span>LeadFlow</span></a>
+    <div class="side-label">WORKSPACE</div>
+    <div class="workspace"><span class="workspace-dot"></span> Demo workspace</div>
+    <nav class="nav">
+      <a class="nav-link active" href="#overview"><span class="nav-icon">O</span> Overview</a>
+      <a class="nav-link" href="#widgets"><span class="nav-icon">W</span> My widgets</a>
+      <a class="nav-link" href="#leads"><span class="nav-icon">L</span> Leads</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-label">LEAD CAPTURE PLATFORM</div>
+      <div class="sidebar-foot">Capture leads. Keep work moving.</div>
+    </div>
+  </aside>
+
+  <main class="main" id="overview">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">WORKSPACE <span>/</span> OVERVIEW</div>
+        <h1>Dashboard</h1>
+        <p class="page-subtitle">Manage your widgets and captured leads.</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-pill"><span></span> Workspace</span>
+        <button id="logout" class="button button-quiet hide">Sign out</button>
+      </div>
+    </header>
+
+    <section id="auth" class="auth-layout">
+      <div class="auth-intro">
+        <div class="auth-kicker">YOUR LEAD WORKSPACE</div>
+        <h2>Turn website visits<br>into conversations.</h2>
+        <p>Sign in to manage your embedded forms, view incoming leads and keep everything organised in one place.</p>
+        <div class="auth-points"><span> Simple embed setup</span><span> One place for every lead</span></div>
+      </div>
+      <div class="panel auth-card">
+        <div class="auth-card-head">
+          <div class="auth-icon">L</div>
+          <h2>Welcome to LeadFlow</h2>
+          <p>Sign in or create your workspace account.</p>
+        </div>
+        <label for="name">Your name</label>
+        <input id="name" autocomplete="name" placeholder="e.g. Alex Morgan">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@company.com">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+        <div class="auth-buttons">
+          <button id="login" class="button button-primary">Sign in</button>
+          <button id="register" class="button button-secondary">Create account</button>
+        </div>
+        <p id="authmsg" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="app" class="hide">
+      <div class="stats">
+        <article class="stat-card"><div class="stat-top"><span>Total widgets</span><span class="stat-icon purple">W</span></div><strong id="wc">0</strong><small>Created in your workspace</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Total leads</span><span class="stat-icon green">L</span></div><strong id="lc">0</strong><small>Captured submissions</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Active widgets</span><span class="stat-icon orange">A</span></div><strong id="ac">0</strong><small>Currently accepting leads</small></article>
+      </div>
+
+      <section class="insights-grid" id="insights">
+        <article class="panel insight-panel">
+          <div class="eyebrow">LAST 30 DAYS</div>
+          <h2>Submission activity</h2>
+          <div id="daily-insights" class="insight-list">No activity yet.</div>
+        </article>
+        <article class="panel insight-panel">
+          <div class="eyebrow">PERFORMANCE</div>
+          <h2>Widget performance</h2>
+          <div id="widget-insights" class="insight-list">No widgets yet.</div>
+        </article>
+        <article class="panel insight-panel">
+          <div class="eyebrow">AUDIENCE</div>
+          <h2>Top locations</h2>
+          <div id="geo-insights" class="insight-list">Location data will appear after submissions.</div>
+        </article>
+      </section>
+
+      <section class="panel content-panel" id="widgets">
+        <div class="section-heading">
+          <div><div class="eyebrow">COLLECTION</div><h2>Your widgets</h2><p>Create a form and embed it on your website.</p></div>
+          <button id="new" class="button button-primary">+ Create widget</button>
+        </div>
+        <div id="widgetlist" class="empty-state">No widgets yet. Create your first widget to get started.</div>
+      </section>
+
+      <section class="panel content-panel" id="leads">
+        <div class="section-heading">
+          <div><div class="eyebrow">INBOX</div><h2>Recent leads</h2><p>New submissions from your embedded forms.</p></div>
+        </div>
+        <div id="leadlist" class="empty-state">No leads yet. Your new submissions will appear here.</div>
+      </section>
+    </section>
+
+    <footer>LeadFlow | Week 08 Capstone</footer>
+  </main>
+
+  <dialog id="modal" class="modal">
+    <form method="dialog" class="modal-head"><div><div class="eyebrow">NEW FORM</div><h2>Create widget</h2></div><button id="cancel" class="close-button" aria-label="Close">X</button></form>
+    <label for="wname">Widget name</label>
+    <input id="wname" placeholder="e.g. Contact form">
+    <p id="wmsg" class="message" role="status"></p>
+    <div class="modal-actions"><button id="cancel-action" class="button button-secondary">Cancel</button><button id="save" class="button button-primary">Create widget</button></div>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

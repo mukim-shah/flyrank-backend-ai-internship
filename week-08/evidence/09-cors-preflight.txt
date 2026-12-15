@@ -1,0 +1,9 @@
+CORS Preflight Test
+Origin: http://localhost:5500
+Method: OPTIONS
+Status: 204 No Content
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+Access-Control-Allow-Headers: Content-Type,Authorization
+Access-Control-Max-Age: 600
+Result: PASS

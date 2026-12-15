@@ -1,0 +1,19 @@
+# Rate Limiting Test Evidence
+
+**Test:** Public submission API rate limiting
+
+**Endpoint:** `POST /api/public/submissions/:publicKey`
+
+**Rate Limit:** 20 requests per 15 minutes
+
+**Test Result:** PASS
+
+## Observed Results
+
+- Initial request: HTTP 400 (validation response)
+- Requests 1–19 in the subsequent batch: HTTP 400
+- Final request: HTTP 429 (Too Many Requests)
+
+## Conclusion
+
+The public submission endpoint correctly enforces the configured rate limit of 20 requests per 15-minute window. Requests exceeding the limit receive HTTP 429.

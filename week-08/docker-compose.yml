@@ -1,0 +1,15 @@
+﻿services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: flyrank-capstone-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: flyrank
+      POSTGRES_PASSWORD: flyrank_local_password
+      POSTGRES_DB: flyrank_capstone
+    ports:
+      - "5433:5432"
+    volumes:
+      - capstone_data:/var/lib/postgresql/data
+volumes:
+  capstone_data:

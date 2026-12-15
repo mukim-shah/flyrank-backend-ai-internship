@@ -1,0 +1,7 @@
+Honeypot Test
+Request: website field filled with spam-bot URL
+Expected: HTTP 202, no database persistence
+Actual: HTTP 202 Accepted
+Response: Submission received
+Code path: Returns before prisma.submission.create()
+Result: PASS

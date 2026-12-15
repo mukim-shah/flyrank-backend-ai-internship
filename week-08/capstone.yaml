@@ -1,0 +1,49 @@
+title: "Embeddable Widget & Lead-Capture Platform"
+track: "FlyRank Internship - Backend Track"
+
+language: "JavaScript"
+runtime: "Node.js"
+framework: "Express"
+database: "PostgreSQL"
+orm: "Prisma"
+
+repository_visibility: "public"
+project_status: "implementation-in-progress-until-final-verification"
+
+run: "docker compose up -d postgres && cd backend && npm install && npx prisma migrate deploy && npm start"
+
+seed: "No automated seed script configured. Register an account through the application."
+
+test: "cd backend && npm test"
+
+base_url: "http://localhost:3001"
+
+endpoints:
+  health: "GET /api/health"
+  widget_management: "GET /api/widgets"
+  public_config: "GET /api/public/submissions/config/:publicKey"
+  public_submission: "POST /api/public/submissions/:publicKey"
+  versioned_widget: "GET /widget.v1.js?id=:publicKey"
+
+features:
+  authenticated_widget_crud: implemented_in_code
+  tenant_isolation: implemented_in_code_pending_api_verification
+  one_line_embed_snippet: verified
+  cached_public_widget_config: verified
+  versioned_widget_javascript: verified
+  cors_and_preflight: verified
+  payload_validation_and_size_limit: verified
+  ip_rate_limiting: verified
+  honeypot_spam_control: verified
+  geo_provider_fallback: implemented_in_code_pending_runtime_verification
+  graceful_no_geo_fallback: implemented_in_code_pending_runtime_verification
+  non_blocking_webhook: implemented_in_code_pending_runtime_verification
+  owner_analytics: implemented_in_code_pending_full_verification
+
+verification:
+  automated_tests: pending_execution
+  database_integration: verified
+  cross_origin_browser_demo: verified
+  tenant_isolation_two_accounts: dashboard_level_check_passed_api_level_pending
+  rate_limit_429: verified
+  evidence_document: partially_completed

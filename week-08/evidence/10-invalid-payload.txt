@@ -1,0 +1,5 @@
+Input Validation Test
+Request: data supplied as string instead of object
+Expected: HTTP 400
+Actual: HTTP 400
+Result: PASS

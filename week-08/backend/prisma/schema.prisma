@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  widgets      Widget[]
+}
+
+model Widget {
+  id          String       @id @default(uuid())
+  name        String
+  publicKey   String       @unique @default(uuid())
+  config      Json
+  version     Int          @default(1)
+  isActive    Boolean      @default(true)
+  userId      String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  submissions Submission[]
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Submission {
+  id        String   @id @default(uuid())
+  widgetId  String
+  data      Json
+  ipAddress String?
+  country   String?
+  city      String?
+  isSpam    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  widget    Widget   @relation(fields: [widgetId], references: [id], onDelete: Cascade)
+}

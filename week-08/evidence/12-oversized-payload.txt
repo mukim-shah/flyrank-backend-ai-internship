@@ -1,0 +1,6 @@
+Oversized Payload Test
+Configured body limit: 100kb
+Test payload: 110000 characters
+Expected: HTTP 413
+Actual: HTTP 413
+Result: PASS

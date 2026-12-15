@@ -1,0 +1,30 @@
+title: "Embeddable Widget & Lead-Capture Platform"
+track: "FlyRank Internship - Backend Track"
+language: "JavaScript"
+runtime: "Node.js"
+framework: "Express"
+database: "PostgreSQL"
+orm: "Prisma"
+repository_visibility: "public"
+project_status: "implementation-in-progress-until-evidence-is-verified"
+features:
+  authenticated_widget_crud: implemented_in_code
+  tenant_isolation: implemented_in_code
+  one_line_embed_snippet: implemented_in_code
+  cached_public_widget_config: implemented_in_code
+  versioned_widget_javascript: implemented_in_code
+  cors_and_preflight: implemented_in_code
+  payload_validation_and_size_limit: implemented_in_code
+  ip_rate_limiting: implemented_in_code
+  honeypot_spam_control: implemented_in_code
+  geo_provider_fallback: implemented_in_code
+  graceful_no_geo_fallback: implemented_in_code
+  non_blocking_webhook: implemented_in_code
+  owner_analytics: implemented_in_code
+verification:
+  automated_tests: pending_local_execution
+  database_integration: pending_local_execution
+  cross_origin_browser_demo: pending_manual_verification
+  tenant_isolation_two_accounts: pending_manual_verification
+  rate_limit_429: pending_manual_verification
+  evidence_document: pending_manual_capture
