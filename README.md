@@ -259,10 +259,12 @@ https://flyrank-backend-ai-internship.onrender.com/week-02/docs
 | ✅ Week 01 | Express Backend with JSON Endpoints | Completed |
 | ✅ Week 02 | Express CRUD Task Management API | Completed |
 | ✅ Week 03 | Express CRUD API with SQLite Database | Completed |
-| ✅ Week 03A | Dockerized Task Management API with PostgreSQL | Completed |
+| ✅ Week 03A| Dockerized Task Management API with PostgreSQL | Completed |
 | ✅ Week 04 | Supabase Authentication API | Completed |
 | ✅ Week 05 | The Polite Scraper — Responsible Web Scraping Pipeline | Completed |
-
+| ✅ Week 06 | Assignment Details Pending | Pending |
+| ✅ Week 07 | FlowAI — Visual AI Workflow Builder | Completed |
+| ✅ Week 08 | LeadFlow — Embeddable Widget & Lead-Capture Platform | In Progress |
 ---
 # 📖 Weekly Assignments
 
@@ -1464,9 +1466,287 @@ Key areas covered:
 The documented workflow describes the project scope and intended execution flow. Exact internal implementation details, environment variable names, retry policies, loop limits, and error mappings depend on the project code.
 
 
+---
 
+# 🚀 Week 08 — LeadFlow: Embeddable Widget & Lead-Capture Platform
 
+**FlyRank AI Internship · Backend AI Engineering Track**
 
+### 🎯 Objective
+
+Build an embeddable lead-capture platform that allows workspace owners to create widgets, generate JavaScript embed snippets, integrate forms into external websites, and manage captured leads through a dashboard.
+
+### 📋 Assignment
+
+| Detail | Information |
+|--------|-------------|
+| **Project** | LeadFlow — Embeddable Widget & Lead-Capture Platform |
+| **Track** | Backend AI Engineering |
+| **Week** | 08 |
+| **Language** | JavaScript |
+| **Backend Runtime** | Node.js |
+| **Backend Framework** | Express.js |
+| **Database** | PostgreSQL |
+| **ORM** | Prisma |
+| **Authentication** | JWT |
+| **Validation** | Zod |
+| **Frontend** | React |
+| **Development Environment** | Local + Docker |
+
+### ✨ What I Built
+
+- Developed an embeddable lead-capture platform using Node.js and Express.js
+- Implemented JWT-based user authentication
+- Created widget management APIs with CRUD operations
+- Implemented owner-scoped widget and submission access
+- Generated unique public widget keys
+- Generated JavaScript embed snippets for external websites
+- Implemented versioned widget JavaScript delivery
+- Created a public widget configuration endpoint
+- Added Cache-Control and ETag support
+- Integrated the widget with a separate-origin customer demo website
+- Implemented cross-origin form submissions using CORS
+- Added Zod-based submission validation
+- Implemented request payload size protection
+- Added IP-based public submission rate limiting
+- Implemented honeypot-based spam protection
+- Integrated geographic enrichment with provider fallback
+- Added non-blocking webhook notification handling
+- Stored lead submissions in PostgreSQL using Prisma ORM
+- Built a dashboard for widget and lead management
+- Tested public API responses and collected technical evidence
+
+### 🏗️ System Architecture
+
+LeadFlow separates authenticated workspace management, public widget delivery, customer submissions, and dashboard operations.
+
+```text
+              WORKSPACE OWNER
+                    |
+                    v
+             JWT Authentication
+                    |
+                    v
+              Express API
+                    |
+                    v
+             Widget Management
+                    |
+                    v
+             PostgreSQL Database
+                    |
+                    v
+             Generated Embed Code
+                    |
+          -----------------------
+                    |
+                    v
+              CUSTOMER SITE
+             (Separate Origin)
+                    |
+                    v
+             Embed JavaScript
+                    |
+                    v
+            Versioned Widget JS
+                    |
+                    v
+             Public Config API
+                    |
+                    v
+               Render Form
+                    |
+          -----------------------
+                    |
+                    v
+              WEBSITE VISITOR
+                    |
+                    v
+           Public Submission API
+                    |
+                    v
+             CORS + Validation
+                    |
+                    v
+          Rate Limit + Honeypot
+                    |
+                    v
+             Geo Enrichment
+              Provider A → B
+                    |
+                    v
+            Store Submission
+                    |
+                    v
+          Optional Notification
+                    |
+                    v
+             OWNER DASHBOARD
+                    |
+                    v
+              Leads & Analytics
+```
+
+### 🔄 Submission Workflow
+
+1. The workspace owner registers and logs into LeadFlow.
+2. The owner creates a lead-capture widget.
+3. The backend generates a unique public widget key.
+4. An embed snippet is generated for the widget.
+5. The snippet is added to an external customer website.
+6. The browser loads the versioned widget JavaScript.
+7. The widget retrieves its public configuration.
+8. The lead-capture form is displayed to website visitors.
+9. Visitors submit their information through the form.
+10. The backend validates the submission and applies spam protection.
+11. Geographic enrichment is attempted through the provider fallback.
+12. The submission is stored in PostgreSQL.
+13. Optional notifications are handled separately.
+14. The workspace owner reviews captured leads through the dashboard.
+
+### 🛠️ Week 08 Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Node.js | Backend JavaScript runtime |
+| Express.js | Backend API |
+| PostgreSQL | Relational database |
+| Prisma ORM | Database access and migrations |
+| JWT | Authentication |
+| bcryptjs | Password hashing |
+| Zod | Request validation |
+| Helmet | HTTP security headers |
+| CORS | Cross-origin resource sharing |
+| express-rate-limit | API rate limiting |
+| React | Dashboard frontend |
+| HTML, CSS, JavaScript | Customer demo and widget |
+| Docker | Local database environment |
+| Jest | Backend testing |
+| Git & GitHub | Version control |
+
+### 🌐 Main API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Register workspace |
+| POST | `/api/auth/login` | Authenticate workspace |
+| GET | `/api/widgets` | List owned widgets |
+| POST | `/api/widgets` | Create widget |
+| GET | `/api/widgets/:id` | Retrieve widget |
+| PUT | `/api/widgets/:id` | Update widget |
+| DELETE | `/api/widgets/:id` | Delete widget |
+| GET | `/api/analytics` | Retrieve dashboard analytics |
+| GET | `/api/public/submissions/config/:publicKey` | Retrieve public widget configuration |
+| POST | `/api/public/submissions/:publicKey` | Submit visitor information |
+| GET | `/widget.v1.js?id=PUBLIC_KEY` | Retrieve versioned widget JavaScript |
+
+### 🔐 Security and Reliability
+
+- JWT-based authentication for workspace operations
+- Owner-scoped widget and submission access
+- Zod-based input validation
+- Request body size limit of 100 KB
+- Public submission rate limiting
+- Honeypot spam protection
+- Cross-origin request handling
+- Environment-based secrets
+- Non-blocking notification side effects
+- Geographic provider fallback
+
+### 🧪 Testing & Verification
+
+The following manual checks were performed:
+
+| Test | Verified Result |
+|------|-----------------|
+| Backend health check | HTTP 200 |
+| Public widget configuration | HTTP 200 |
+| Versioned widget JavaScript | HTTP 200 |
+| CORS preflight | HTTP 204 |
+| Invalid submission payload | HTTP 400 |
+| Honeypot submission | HTTP 202 |
+| Oversized request body | HTTP 413 |
+| Customer website lead submission | Successful |
+
+Rate-limit behavior and geo-provider fallback should be reported separately when their behavioral tests are completed.
+
+Detailed test outputs and screenshots are maintained in the Week 08 `EVIDENCE.md` and `evidence/` directory.
+
+### 🎓 Week 08 Learning Outcomes
+
+By completing this assignment, I practiced:
+
+- Building authenticated backend applications
+- Designing RESTful APIs using Express.js
+- Working with PostgreSQL and Prisma ORM
+- Implementing tenant and owner-level data isolation
+- Developing embeddable JavaScript widgets
+- Understanding versioned asset delivery and HTTP caching
+- Handling cross-origin browser requests
+- Validating public API inputs
+- Implementing rate limiting and spam protection
+- Working with external geographic providers
+- Handling non-blocking background side effects
+- Testing API security and reliability
+- Maintaining technical documentation and evidence
+
+### 🗺️ Week 08 Feature Checklist
+
+| Feature | Project Scope |
+|---------|---------------|
+| JWT Authentication | Included |
+| Widget CRUD | Included |
+| Owner-scoped access | Included |
+| Embed snippet generation | Included |
+| Versioned widget JavaScript | Included |
+| Public configuration API | Included |
+| Cache-Control and ETag | Included |
+| Cross-origin integration | Included |
+| Submission validation | Included |
+| Payload size protection | Included |
+| Rate limiting | Implemented |
+| Honeypot spam protection | Implemented |
+| Geo provider fallback | Implemented; behavioral verification pending |
+| Non-blocking notifications | Implemented |
+| Dashboard analytics | Included |
+
+### 📁 Week 08 Project Structure
+
+```text
+week-08/
+│
+├── backend/
+│   ├── prisma/
+│   ├── src/
+│   ├── tests/
+│   └── package.json
+│
+├── frontend/
+│   └── Dashboard application
+│
+├── customer-site/
+│   ├── index.html
+│   ├── widget.js
+│   └── serve.js
+│
+├── docs/
+├── evidence/
+├── README.md
+├── BUILDLOG.md
+├── EVIDENCE.md
+├── capstone.yaml
+├── .env.example
+├── .gitignore
+└── docker-compose.yml
+```
+
+### 📝 Implementation Notes
+
+LeadFlow demonstrates an embeddable lead-capture workflow with a separate customer website and authenticated workspace dashboard.
+
+The project includes manual API verification and supporting evidence. Features whose behavioral tests are still pending are documented separately rather than being presented as fully verified.
+
+---
 
 # 🚀 Repository Highlights
 - RESTful API Development
@@ -1543,7 +1823,7 @@ During this internship I aim to:
 ✅ Week 07
       │
       ▼
-⏳ Week 08
+✅ Week 08
       │
       ▼
 🎯 Internship Complete
@@ -1568,6 +1848,9 @@ Week 05 extends the backend learning journey into responsible web data collectio
 
 Week 07 extends the backend learning journey into visual AI workflow development by introducing React Flow, AI-powered decision evaluation through OpenRouter, YES / NO conditional branching, background execution with Inngest, workflow JSON import and export, and execution monitoring.
 
+### Week 08 LeadFlow — Embeddable Widget & Lead-Capture Platform
+
+Week 08 extends the backend learning journey into embeddable platform development by introducing authenticated widget management, JavaScript embed snippet generation, versioned widget delivery, cross-origin form submissions, PostgreSQL persistence with Prisma, request validation, rate limiting, honeypot spam protection, geographic provider fallback, and non-blocking webhook notifications.
 
 ---
 
