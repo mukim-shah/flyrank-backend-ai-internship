@@ -148,6 +148,27 @@ flyrank-backend-ai-internship/
 │   └── vite.config.js
 │
 └── README.md
+│
+└── week-08/
+    ├── backend/
+    │   ├── prisma/
+    │   ├── src/
+    │   ├── tests/
+    │   ├── package.json
+    │   └── package-lock.json
+    │
+    ├── frontend/
+    ├── customer-site/
+    ├── docs/
+    ├── evidence/
+    ├── .env.example
+    ├── .gitignore
+    ├── BUILDLOG.md
+    ├── EVIDENCE.md
+    ├── LICENSE
+    ├── capstone.yaml
+    ├── docker-compose.yml
+    └── README.md
 ...
 ```
 ---
